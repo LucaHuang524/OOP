@@ -17,9 +17,9 @@ class Book:
 
 library = Library("New York Public Library")
 
-book1 = Book("Harry Potter...", "J.K... Rowling")
-book2 = Book("The Hobbit", "J.R.R Tolkein")
-book3 = Book("The Colour of Magic", "Terry Pratchet")
+book1 = Book("Harry Potter...", "J.K. Rowling")
+book2 = Book("The Hobbit", "J.R.R. Tolkien")
+book3 = Book("The Colour of Magic", "Terry Pratchett")
 
 library.add_book(book1)
 library.add_book(book2)

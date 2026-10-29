@@ -9,23 +9,23 @@ class Department:
         self.professor_number = []
 
     def add_student(self, student):
-        if student in self.student_number:
+        if not student:
+            return "You have not entered the name of the student you want to add"
+        elif student in self.student_number:
             return f"{student} is already enrolled in {self.name} Department"
-        elif student not in self.student_number:
+        else:
             self.student_number.append(student)
             return f"{student} has been successfully added to {self.name}"
-        else:
-            return f"You have not entered the name of the student you want to add"
 
 
     def add_professor(self,professor):
-        if professor in self.professor_number:
-                return f"{professor} is already present in the {self.name} Department"
-        elif professor not in self.professor_number:
+        if not professor:
+            return "You have not entered the name of the professor you want to add"
+        elif professor in self.professor_number:
+            return f"{professor} is already present in the {self.name} Department"
+        else:
             self.professor_number.append(professor)
             return f"{professor} has been successfully added to {self.name}"
-        else:
-            return f"You have not entered the name of the professor you want to add"
 
     def show_everyone_in_department(self):
         print("Student's: ")

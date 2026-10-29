@@ -9,7 +9,7 @@ class Employee:
         if Employee.check(yearly_salary):
             self.yearly_salary = yearly_salary
         else:
-            raise ValueError("Salary mus be more than 0")
+            raise ValueError("Salary must be more than 0")
         self.name = name
         self.job_title = job_title
         Employee.employee_number += 1

@@ -7,7 +7,7 @@ class Animal:
         print(f"{self.name} is eating")
 
     def sleep(self):
-        print(f"{self.name} is a sleep")
+        print(f"{self.name} is asleep")
 
 class Dog(Animal):
     def speak(self):

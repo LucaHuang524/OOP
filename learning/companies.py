@@ -15,7 +15,7 @@ class Employee:
 
 employee1 = Employee("Eugene", "Manager")
 employee2 = Employee("Squidward", "Cashier")
-employee3 = Employee("Spongebon", "Cook")
+employee3 = Employee("Spongebob", "Cook")
 
 
 print(Employee.is_valid_position("Rocket Scientist"))

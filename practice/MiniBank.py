@@ -23,12 +23,12 @@ class Bank:
         self.accounts = {}
 
     def open_account(self, account_type, owner_name):
-        if isinstance(owner_name, int) or len(owner_name) <= 5 or " " in str(owner_name):
+        if isinstance(owner_name, int) or len(owner_name) < 5 or " " in str(owner_name):
             return f"Please Re-Enter a valid name for the account which contain 5 or more letters no numbers and no spaces"
         else:
             while True:
                 new_account_number = random.randint(1,10000000)
-                if new_account_number != self.accounts:
+                if new_account_number not in self.accounts:
                     break
                 else:
                     continue
@@ -51,7 +51,7 @@ class Bank:
             else:
                 account = self.accounts[account_number]
                 if str(account_name) != account.owner:
-                    return f"the name hav eprovided does not match the account number"
+                    return f"the name you have provided does not match the account number"
                 else:
                     account.balance += float(amount_to_deposit)
                     return f"Successfully deposited {float(amount_to_deposit):.2f}"
@@ -65,7 +65,7 @@ class Bank:
             else:
                 account = self.accounts[account_number]
                 if str(account_name) != account.owner:
-                    return f"the name hav eprovided does not match the account number"
+                    return f"the name you have provided does not match the account number"
                 else:
                     if (float(account.balance) - float(amount_to_withdraw)) < account.limit:
                         return f"You account is not eligible for the amount you want to withdraw since is surpasses the account limit of {account.limit}"

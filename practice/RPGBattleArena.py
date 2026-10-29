@@ -38,7 +38,7 @@ class Warrior(Characters):
 
     def take_damage(self, amount):
         if self.shield > 0:
-            reduced = amount - self.shield
+            reduced = max(0, amount - self.shield)
             super().take_damage(reduced)
         else:
             super().take_damage(amount)

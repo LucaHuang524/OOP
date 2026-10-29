@@ -29,6 +29,15 @@ class TestBankAccount(unittest.TestCase):
             acc.add_interest()
         self.assertAlmostEqual(acc.balance, 153)
 
+    def test_withdraw(self):
+        m = load("BankAccount")
+        acc = m.Bankaccount("Test", 100)
+        acc.withdraw(30)
+        self.assertEqual(acc.balance, 70)
+        with quiet():
+            acc.withdraw(500)
+        self.assertEqual(acc.balance, 70)
+
 
 class TestMiniBank(unittest.TestCase):
     def setUp(self):
@@ -36,6 +45,10 @@ class TestMiniBank(unittest.TestCase):
         self.bank.open_account("saving", "Marcoo")
         self.bank.open_account("checking", "Giulia")
         self.saving, self.checking = list(self.bank.accounts)
+
+    def test_five_letter_name_allowed(self):
+        self.bank.open_account("saving", "Marco")
+        self.assertEqual(len(self.bank.accounts), 3)
 
     def test_short_name_rejected(self):
         self.assertIn("valid name", self.bank.open_account("saving", "Bob"))
@@ -108,6 +121,11 @@ class TestRPGBattleArena(unittest.TestCase):
         self.assertEqual(warrior.health, 75)
         self.assertEqual(mage.mana, 70)
 
+    def test_shield_never_heals(self):
+        warrior = self.m.Warrior("Tank", 100, 5)
+        warrior.take_damage(2)
+        self.assertEqual(warrior.health, 100)
+
     def test_battle_has_a_winner(self):
         a = self.m.Characters("A", 20, 10)
         b = self.m.Characters("B", 20, 3)
@@ -157,6 +175,8 @@ class TestUniversitySystem(unittest.TestCase):
         dept = uni.get_department("Maths")
         dept.add_student("Ada")
         self.assertIn("already", dept.add_student("Ada"))
+        self.assertIn("not entered", dept.add_student(""))
+        self.assertNotIn("", dept.student_number)
         uni.close_department("Maths")
         self.assertIsNone(uni.get_department("Maths"))
 
