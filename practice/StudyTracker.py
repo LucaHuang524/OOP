@@ -1,21 +1,6 @@
-#What the program should do
-# The tracker records study sessions. Every session has a date, a subject, a duration in minutes, and can describe itself.
-# There are three kinds of session, and each earns focus points in its own way:
-#Coding: 1 point per minute, plus 20 bonus points if you mark it as finished-without-help
-#Reading: 1 point for every 2 minutes
-#Past paper: points equal to the score you got (0-100), regardless of duration
-#A plain "session" that is none of the three must not be creatable.
-#Durations must be positive whole numbers. Dates must look like 2026-12-17. Scores must be 0-100. Anything else is refused with a clear error, and nothing is recorded.
-#A session can also be created from a line of text such as "2026-12-17,coding,Python,45,yes" or "2026-12-18,paper,OIA,60,72".
-#The tracker can:
-#add a session
-#find all sessions for a given subject and give them back
-#show totals: minutes and points per subject, and overall
-#name the most productive day (most points)
-#compute your current streak: consecutive days, ending with the most recent one, that have at least one session
-#save every session to a text file, and load them back from that file, skipping and reporting bad lines rather than crashing
 
 from abc import ABC, abstractmethod
+from inspect import _SourceObjectType
 import re
 
 class SubjectParents(ABC):
@@ -127,11 +112,10 @@ class Pastpaper(SubjectParents):
 
 class Tracker():
     subjects = ["coding" , "reading" , "pastpaper"]
-
+    sessions = {}
 
     def __init__(self,name):
         self.name = name
-        self.sessions = {}
 
 
     def add(self,clas):
@@ -143,8 +127,43 @@ class Tracker():
 
 
     def allsession(self,subject):
-        if isinstance(subject,SubjectParents):
-            for i in self.sessions:
+        if subject in self.subjects:
+            for session in Tracker.sessions:
+                if type(session).__name__ == subject:
+                    print(f"{session[0]},{session[1]},{session[2]}min")
+                else:
+                    return False
+            else:
+                return False
+
+    def calc(self,subject):
+        return subject.point
+
+    def total_per_subject(self,subject):
+        minutes = 0
+        if subject in self.subjects:
+            for session in Tracker.sessions:
+                if type(session).__name__ == subject:
+                    minutes += int(session[1])
+            points = self.calc(subject)
+            return points , minutes
+        else:
+            return 0,0
+
+
+    def total(self):
+        total_points = 0
+        total_minutes = 0
+        for subject in self.subjects:
+            points , minutes = self.total_per_subject(subject)
+            total_points += int(points)
+            total_minutes += minutes
+        return  total_points , total_minutes
+
+
+
+
+
 
 
 
