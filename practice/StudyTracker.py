@@ -1,6 +1,5 @@
 
 from abc import ABC, abstractmethod
-from inspect import _SourceObjectType
 import re
 
 class SubjectParents(ABC):
@@ -68,9 +67,8 @@ class Coding(SubjectParents):
 
 
 class Reading(SubjectParents):
-    def __init__(self,name,date, subject, duration,help):
+    def __init__(self,name,date, subject, duration):
         super().__init__(name,date, subject, duration)
-        self.help = help
         self.point = 0
 
     def points(self):
@@ -83,12 +81,11 @@ class Reading(SubjectParents):
 class Pastpaper(SubjectParents):
     def __init__(self,name,date, subject, duration,score):
         super().__init__(name,date, subject, duration)
-        self.help = help
         self.point = 0
         self.score = score
 
     def points(self):
-        pass
+        return self.score
 
     @staticmethod
     def checkscore(score):
@@ -98,24 +95,24 @@ class Pastpaper(SubjectParents):
             return False
 
     @property
-    def scores(self):
-        return self._scores
+    def score(self):
+        return self._score
 
-    @scores.setter
-    def scores(self,score):
+    @score.setter
+    def score(self,score):
         if isinstance(score, int) and 100 >= score >= 0:
-            self._scores = score
-            return self._scores
+            self._score = score
+            return self._score
         else:
             return False
 
 
 class Tracker():
     subjects = ["coding" , "reading" , "pastpaper"]
-    sessions = {}
 
     def __init__(self,name):
         self.name = name
+        self.sessions = {}
 
 
     def add(self,clas):
@@ -128,7 +125,7 @@ class Tracker():
 
     def allsession(self,subject):
         if subject in self.subjects:
-            for session in Tracker.sessions:
+            for session in self.sessions:
                 if type(session).__name__ == subject:
                     print(f"{session[0]},{session[1]},{session[2]}min")
                 else:
@@ -136,16 +133,16 @@ class Tracker():
             else:
                 return False
 
-    def calc(self,subject):
-        return subject.point
-
     def total_per_subject(self,subject):
         minutes = 0
+        points = 0
         if subject in self.subjects:
-            for session in Tracker.sessions:
+            for session in self.sessions:
                 if type(session).__name__ == subject:
                     minutes += int(session[1])
-            points = self.calc(subject)
+            for session in self.sessions:
+                if type(session).__name__ == subject:
+                    points += session.points()
             return points , minutes
         else:
             return 0,0
@@ -159,6 +156,8 @@ class Tracker():
             total_points += int(points)
             total_minutes += minutes
         return  total_points , total_minutes
+
+
 
 
 
